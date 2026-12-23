@@ -5,7 +5,8 @@
     python3 scripts/sync_catalog.py                      # 从默认局域网地址拉取
     HINAS_MANIFEST=/path/to/manifest.json python3 scripts/sync_catalog.py
 
-只写 data/tools.json；标签/隐藏/置顶等展示配置在 data/meta.json 里，不受影响。
+只写 data/tools.json；标签/隐藏/置顶等展示配置在 data/meta.json 里，脚本会读取其中的
+web_hidden，把不想公开的工具从快照里剔除（外网页既不展示、也不下发这些条目）。
 """
 import json
 import os
@@ -17,6 +18,15 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_URL = "http://192.168.1.12:8080/tools/manifest.json"
 OUT = ROOT / "data" / "tools.json"
+META = ROOT / "data" / "meta.json"
+
+
+def load_hidden():
+    try:
+        meta = json.loads(META.read_text(encoding="utf-8"))
+    except Exception:  # noqa: BLE001
+        return set()
+    return set(meta.get("web_hidden") or [])
 
 
 def load(src):
@@ -41,10 +51,15 @@ def main():
     except Exception as exc:  # noqa: BLE001
         sys.exit("拉取失败：%s（%s）" % (exc, src))
 
+    hidden = load_hidden()
     tools = []
+    skipped = 0
     for item in data.get("tools", []):
         file_name = item.get("file", "")
         tid = tool_id(file_name)
+        if tid in hidden:
+            skipped += 1
+            continue
         tools.append({
             "id": tid,
             "name": item.get("name") or tid,
@@ -59,7 +74,8 @@ def main():
     }
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps(out, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    print("写入 %s：%d 个工具（updated=%s）" % (OUT.relative_to(ROOT), len(tools), out["updated"]))
+    print("写入 %s：%d 个公开工具（隐藏 %d 个，updated=%s）" % (
+        OUT.relative_to(ROOT), len(tools), skipped, out["updated"]))
 
 
 if __name__ == "__main__":

@@ -1,5 +1,5 @@
 {
-  "_comment": "发布页的展示配置：tags 键为工具文件夹名；web_hidden 里的工具不在 GitHub 外网页展示；pinned 置顶（按顺序）。tag_order 控制标签筛选条的顺序。",
+  "_comment": "发布页的展示配置：tags 键为工具文件夹名；web_hidden 里的工具不在 GitHub 外网页展示（sync_catalog.py 同步时也不会写进 tools.json）；web_links 里的工具在外网页改为直链到独立产品/项目主页；pinned 置顶（按顺序）。tag_order 控制标签筛选条的顺序。",
   "tag_order": ["包装", "学习", "生活", "投资", "影音", "应用", "阅读", "系统"],
   "tags": {
     "PKGENG_GUIDE": ["包装", "阅读"],
@@ -24,6 +24,19 @@
     "影视盒": ["影音", "应用"],
     "磁力聚合搜索": ["应用"]
   },
-  "pinned": [],
-  "web_hidden": []
+  "pinned": ["nagi-dict"],
+  "web_hidden": [
+    "chaishu",
+    "daily-commodity-lens",
+    "fund-flow-tracker",
+    "stock-feedback",
+    "nagi-zh",
+    "zhdict",
+    "pansearch",
+    "影视盒",
+    "磁力聚合搜索"
+  ],
+  "web_links": {
+    "nagi-dict": "https://halfer-yan.github.io/nagi-dict/"
+  }
 }

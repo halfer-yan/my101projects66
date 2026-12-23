@@ -51,6 +51,7 @@
     var tagMap = (meta && meta.tags) || {};
     var hidden = (meta && meta.web_hidden) || [];
     var pinned = (meta && meta.pinned) || [];
+    var linkMap = (meta && meta.web_links) || {};
     var items = (list || []).map(function (t) {
       var id = toolId(t);
       return {
@@ -59,6 +60,7 @@
         icon: t.icon || '🧩',
         desc: t.desc || '',
         file: t.file || ('tools/' + id + '/index.html'),
+        link: linkMap[id] || '',
         tags: tagMap[id] || t.tags || []
       };
     }).filter(function (t) {
@@ -103,7 +105,7 @@
     var foot = $('#foot-note');
     if (IS_WEB) {
       quick.innerHTML = '';
-      foot.innerHTML = '本页为外网镜像，仅展示工具目录；工具本体运行在家庭局域网 <code>' + LAN_HOST + '</code>，外网暂不可直接打开。';
+      foot.innerHTML = '本页为外网镜像，仅展示精选工具目录。带 ↗ 的卡片可打开独立产品主页；其余工具运行在家庭局域网 <code>' + LAN_HOST + '</code>，外网暂不可直接打开。';
     } else {
       quick.innerHTML = [
         '<a class="chip accent" href="alist/" target="_blank" rel="noopener">🗂️ NAS 文件管理</a>',
@@ -140,15 +142,22 @@
   // ---------- 卡片 ----------
   function cardHTML(t) {
     var tags = t.tags.map(function (x) { return '<span class="tag">' + esc(x) + '</span>'; }).join('');
-    var top = '<div class="card-top"><span class="icon" aria-hidden="true">' + esc(t.icon) + '</span>' +
-      (IS_WEB
+    var isExt = IS_WEB && !!t.link;
+    var mark = isExt
+      ? '<span class="go ext" title="打开独立主页" aria-hidden="true">↗</span>'
+      : (IS_WEB
         ? '<span class="lock" title="仅局域网可用" aria-hidden="true"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span>'
-        : '<span class="go" aria-hidden="true">↗</span>') + '</div>';
+        : '<span class="go" aria-hidden="true">↗</span>');
+    var top = '<div class="card-top"><span class="icon" aria-hidden="true">' + esc(t.icon) + '</span>' + mark + '</div>';
     var body = top +
       '<h3 class="name">' + esc(t.name) + '</h3>' +
       '<p class="desc">' + esc(t.desc || '暂无简介') + '</p>' +
       (tags ? '<div class="card-tags">' + tags + '</div>' : '');
 
+    if (isExt) {
+      return '<a class="card ext" href="' + esc(t.link) + '" target="_blank" rel="noopener" data-id="' + esc(t.id) +
+        '" aria-label="' + esc(t.name) + '（打开独立主页）">' + body + '</a>';
+    }
     if (IS_WEB) {
       return '<button type="button" class="card" data-id="' + esc(t.id) + '" aria-label="' +
         esc(t.name) + '（仅局域网可用）">' + body + '</button>';
@@ -271,7 +280,7 @@
         return;
       }
       var card = e.target.closest('.card[data-id]');
-      if (card && IS_WEB) {
+      if (card && IS_WEB && card.tagName !== 'A') {
         var id = card.getAttribute('data-id');
         var name = (state.items.filter(function (t) { return t.id === id; })[0] || {}).name || id;
         toast('「' + name + '」仅家中局域网可用：' + LAN_HOST + '/tools/' + id + '/');

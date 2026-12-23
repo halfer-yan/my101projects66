@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-23 20:29",
+  "updated": "2026-12-23 21:15",
   "tools": [
     {
       "id": "PKGENG_GUIDE",
@@ -30,32 +30,11 @@
       "desc": "输入重量·脆值·跌高·尺寸 → 六面缓冲厚度、承载面积，并校验蠕变门限；33 种材料对比"
     },
     {
-      "id": "chaishu",
-      "name": "拆书讲读",
-      "file": "chaishu/index.html",
-      "icon": "📚",
-      "desc": "106 册/篇拆解导读：骨架·卡片·结论·讲书稿，全文可搜"
-    },
-    {
-      "id": "daily-commodity-lens",
-      "name": "餐桌上的大宗 · 生活成本观察站",
-      "file": "daily-commodity-lens/index.html",
-      "icon": "🥚",
-      "desc": "12 项指标价格雷达 + 十年分位 + 39 年布伦特 + 家庭账单计算器 + 多元思维批判分析；历史 CSV 可直接下载"
-    },
-    {
       "id": "ethacalc",
       "name": "ETHAFOAM 缓冲包装计算器",
       "file": "ethacalc/index.html",
       "icon": "🧊",
       "desc": "陶氏 ETHAFOAM 缓冲设计：算静载/动载/能量与 6 种优化方案，含 G 曲线图。功能等价重建版 v1.1。"
-    },
-    {
-      "id": "fund-flow-tracker",
-      "name": "资金脉络 · 三层资金追踪台",
-      "file": "fund-flow-tracker/index.html",
-      "icon": "🌊",
-      "desc": "三层框架 + 53 条长周期曲线：把每个读数放回历史里，看分位、方向与缺口；含汇金/证金、外资季度持仓与港元 HIBOR 离岸资金价格"
     },
     {
       "id": "go-master",
@@ -86,13 +65,6 @@
       "desc": "离线优先的日语学习词典 App 下载页：一个 App 覆盖查词、学习所有场景，附最新 APK 安装包"
     },
     {
-      "id": "nagi-zh",
-      "name": "Nagi华语 · 离线中文词典",
-      "file": "nagi-zh/index.html",
-      "icon": "🧩",
-      "desc": ""
-    },
-    {
       "id": "omarchy-guide",
       "name": "Omarchy 快速上手",
       "file": "omarchy-guide/index.html",
@@ -107,46 +79,11 @@
       "desc": "瓦楞纸箱托盘堆码与集装箱装载 3D 可视化优化：设定纸箱、托盘、箱柜参数，模拟堆码方案与装载率"
     },
     {
-      "id": "pansearch",
-      "name": "盘搜 PanSeek · 下载与说明",
-      "file": "pansearch/index.html",
-      "icon": "🔎",
-      "desc": "自建网盘资源搜索工具，专注 PDF / EPUB / APK，支持取链、验活、目录树与全网搜。局域网地址 http://192.168.1.12:8787"
-    },
-    {
       "id": "riyong",
       "name": "日用问答",
       "file": "riyong/index.html",
       "icon": "☰",
       "desc": "离线可用：137 条养生问答（14 组筛选＋搜索）、化验单参考区间速查、体检异常怎么读、慢病日常管理、用药常识、每日膳食与运动基准、导引功法、常用穴位、九种体质、十二时辰；另含选城市看气候档案、按气候加权的看宅打分、起名、国标阈值、术语词典、防坑清单。每条标证据等级与出处。"
-    },
-    {
-      "id": "stock-feedback",
-      "name": "资产部 · 下一步任务反馈",
-      "file": "stock-feedback/index.html",
-      "icon": "📋",
-      "desc": "基于 2026-12-15 工作梳理：1 项拍板 + 10 项待推进任务（P0/P1/P2），逐项选择并填写反馈；内容存本机浏览器，可一键复制或导出 .txt 回传。"
-    },
-    {
-      "id": "zhdict",
-      "name": "Nagi华语 · 离线中文词典",
-      "file": "zhdict/index.html",
-      "icon": "🧩",
-      "desc": ""
-    },
-    {
-      "id": "影视盒",
-      "name": "随影 FlowView · 下载",
-      "file": "影视盒/index.html",
-      "icon": "▶️",
-      "desc": "随时看，流畅看。m3u8 影视源搜索 / 多任务下载 / 无损转 MP4 离线播放器。内置实测优质源，可自由开关，并支持屏蔽伦理内容。"
-    },
-    {
-      "id": "磁力聚合搜索",
-      "name": "磁力聚合搜索 · 下载",
-      "file": "磁力聚合搜索/index.html",
-      "icon": "🍳",
-      "desc": "多站点 BT / 磁力聚合检索 + 内置 BT 下载引擎：19 站并发搜索、libtorrent4j 多磁力任务并行下载、智能编码识别、代理预检回退、大小/时间/热度排序、截图预览。"
     }
   ]
 }

@@ -209,6 +209,7 @@ h1{
 }
 .go{color:var(--sub);font-size:15px;line-height:1;transition:color .15s,transform .15s}
 .card:hover .go{color:var(--accent-ink);transform:translate(1px,-1px)}
+.go.ext{color:var(--accent-ink);font-size:17px}
 .lock{display:inline-flex;color:var(--sub);opacity:.75}
 .lock svg{display:block}
 .name{
