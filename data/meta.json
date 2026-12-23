@@ -1,0 +1,29 @@
+{
+  "_comment": "发布页的展示配置：tags 键为工具文件夹名；web_hidden 里的工具不在 GitHub 外网页展示；pinned 置顶（按顺序）。tag_order 控制标签筛选条的顺序。",
+  "tag_order": ["包装", "学习", "生活", "投资", "影音", "应用", "阅读", "系统"],
+  "tags": {
+    "PKGENG_GUIDE": ["包装", "阅读"],
+    "ai-film-tv": ["影音"],
+    "boxdxf": ["包装"],
+    "buffer-calc": ["包装"],
+    "chaishu": ["阅读"],
+    "daily-commodity-lens": ["生活", "投资"],
+    "ethacalc": ["包装"],
+    "fund-flow-tracker": ["投资"],
+    "go-master": ["学习"],
+    "guanxiang": ["阅读"],
+    "mengyin": ["应用", "影音"],
+    "nagi-dict": ["学习", "应用"],
+    "nagi-zh": ["学习", "应用"],
+    "omarchy-guide": ["系统", "阅读"],
+    "pallet-optimizer": ["包装"],
+    "pansearch": ["应用"],
+    "riyong": ["生活"],
+    "stock-feedback": ["投资"],
+    "zhdict": ["学习", "应用"],
+    "影视盒": ["影音", "应用"],
+    "磁力聚合搜索": ["应用"]
+  },
+  "pinned": [],
+  "web_hidden": []
+}
